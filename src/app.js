@@ -5,6 +5,13 @@ form.addEventListener("submit", (event) => {
   location.href = `${form.getAttribute("action")}#${encodeURIComponent(form.seed.value.trim())}`;
 });
 
+// A question goes on in the codes.
+const law = document.querySelector(".law form");
+law.addEventListener("submit", (event) => {
+  event.preventDefault();
+  location.href = `${law.getAttribute("action")}#q=${encodeURIComponent(law.q.value.trim())}`;
+});
+
 // The recorded start-up, played once when it comes into view, then left to the
 // visitor's hand.
 const terminal = document.querySelector("#terminal");

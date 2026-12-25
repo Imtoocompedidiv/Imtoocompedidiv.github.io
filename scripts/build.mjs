@@ -7,6 +7,7 @@ const escape = (text) => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;
 const paragraphs = (list) => [list].flat().map((text) => `<p>${escape(text)}</p>`).join("\n");
 const boot = JSON.parse(read("src/boot.json"));
 const articles = JSON.parse(read("src/articles.json"));
+const law = JSON.parse(read("src/law.json"));
 const profile = "https://github.com/Imtoocompedidiv";
 const daily = "https://raw.githubusercontent.com/Imtoocompedidiv/Imtoocompedidiv/feuille/";
 const total = boot.gaps.reduce((sum, gap) => sum + gap, 0);
@@ -24,6 +25,20 @@ const wave = slices.map((n, i) => {
   const half = 2 + (Math.log1p(n) / highest) * 18;
   return `M${i * 5 + 2.5} ${(24 - half).toFixed(1)}v${(2 * half).toFixed(1)}`;
 }).join("");
+
+// The band of Repère: one bar for 128 articles, upper case for those that were read.
+const TALL = 60;
+const bars = (kind) => [...law.windows].map((letter, i) => {
+  const read = letter < "a";
+  const best = (letter.charCodeAt(0) - (read ? 65 : 97)) / 25;
+  return best && read === (kind === "read") ? `M${i + 0.5} ${TALL}v${(-Math.max(1.5, best * (TALL - 2))).toFixed(1)}` : "";
+}).join("");
+const edges = law.codes.slice(1).map(([, first]) => `M${(first / 128).toFixed(1)} 0v${TALL}`).join("");
+const named = law.codes.map(([title, first], i) => ({ title, first, wide: (law.codes[i + 1]?.[1] ?? law.docs) - first }))
+  .filter(({ first, wide }) => wide / law.docs > 0.05 && first / law.docs < 0.85)
+  .map(({ title, first }) => `<span style="left:${((first / law.docs) * 100).toFixed(2)}%">${escape(title.replace(/^Code (général )?(de l'|de la |des |du |de )?/, ""))}</span>`).join("");
+const band = `<div class="names" lang="fr" aria-hidden="true">${named}</div>
+<svg viewBox="0 0 ${law.windows.length} ${TALL}" preserveAspectRatio="none" aria-hidden="true"><path class="edge" d="${edges}"/><path class="passed" d="${bars("passed")}"/><path class="read" d="${bars("read")}"/></svg>`;
 
 function page(t) {
   const request = `${profile}/Imtoocompedidiv/issues/new?title=${encodeURIComponent(t.work.subject)}&body=${encodeURIComponent(t.work.body)}`;
@@ -48,6 +63,8 @@ function page(t) {
 </head>`;
   const links = (item) => `<p class="links"><a class="main" href="${item.url}">${escape(item.go)}</a> <a href="${item.repo}">${escape(t.code)}</a></p>`;
   const rules = articles[t.lang].map((text, i) => `<li${i === 1 ? ' class="struck"' : ""}><a href="${t.rules.url}#art=${i + 1}&amp;lang=${t.lang}"><span><s>${escape(text)}</s></span></a></li>`).join("\n");
+  const count = (n) => n.toLocaleString(t.lang === "fr" ? "fr-FR" : "en-US").replace(/\s/g, " ");
+  const facts = { query: law.query, docs: count(law.docs), bytes: count(Math.round(law.bytes / 1000)), read: count(law.read), held: count(law.held) };
   const others = t.list.map(([name, text, repo, site]) => `<li><h3>${escape(name)}</h3><p>${escape(text)}</p><p class="links">${site ? `<a href="${site}">${escape(t.open)}<span class="hidden"> ${escape(name)}</span></a> ` : ""}<a href="${repo}">${escape(t.see)}<span class="hidden"> ${escape(name)}</span></a></p></li>`).join("\n");
   return `${head}
 <body>
@@ -93,6 +110,20 @@ ${rules}
 </ol></div>
 <div class="drawing"><a href="${t.rules.url}#art=2&amp;lang=${t.lang}"><img src="/diagram-${t.lang}.png" alt="${escape(t.rules.alt)}" width="${SIZE[t.lang][0]}" height="${SIZE[t.lang][1]}" loading="lazy"></a>${links(t.rules)}</div>
 </div>
+</section>
+
+<section class="law" aria-labelledby="law">
+<div class="wide">
+<div class="text"><h2 id="law">${t.law.name}</h2>${paragraphs(t.law.text)}<p class="links"><a href="${t.law.repo}">${escape(t.code)}</a></p></div>
+<div>
+<form action="${t.law.url}">
+<label for="query">${escape(t.law.ask)}</label>
+<div><input id="query" name="q" type="search" lang="fr" autocomplete="off" spellcheck="false" value="${escape(law.query)}" required><button>${escape(t.law.go)}</button></div>
+</form>
+<blockquote lang="fr"><p>${escape(law.article.text)}</p><p class="source"><a href="${t.law.url}#q=${encodeURIComponent(law.query)}&amp;${law.article.link}">${escape(t.law.article(law.article))}</a></p></blockquote>
+</div>
+</div>
+<figure>${band}<figcaption class="wide">${escape(t.law.band(facts))}</figcaption></figure>
 </section>
 
 <section class="more wide" aria-labelledby="more">

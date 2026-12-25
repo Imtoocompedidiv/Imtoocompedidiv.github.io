@@ -38,6 +38,10 @@ for (const path of ["/", "/en/"]) for (const width of [360, 820, 1440]) {
   await page.fill("#seed", "Zoé & co");
   await page.route("**/nulle-part/**", (route) => route.fulfill({ body: "ok" }));
   await Promise.all([page.waitForURL(/nulle-part\/#Zo%C3%A9%20%26%20co$/), page.click(".map button")]);
+  await page.goto(base + path);
+  await page.fill("#query", "bail d'habitation & congé");
+  await page.route("**/repere/**", (route) => route.fulfill({ body: "ok" }));
+  await Promise.all([page.waitForURL(/repere\/#q=bail%20d'habitation%20%26%20cong%C3%A9$/), page.click(".law button")]);
   await page.close();
 }
 await browser.close();

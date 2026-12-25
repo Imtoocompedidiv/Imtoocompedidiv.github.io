@@ -1,14 +1,19 @@
 // Takes from the projects' own pages what the home page shows of them: the
-// recording of a start-up of Rembobine, and the articles and one diagram of
-// Contre-exemple. Run it again when one of them changes.
+// recording of a start-up of Rembobine, the articles and one diagram of
+// Contre-exemple, one answer of Repère. Run it again when one of them changes,
+// with their names to take only those.
 import { writeFileSync } from "node:fs";
 import { openBrowser } from "./browser.mjs";
 
 const site = process.env.SITE ?? "https://imtoocompedidiv.github.io";
 const rembobine = process.env.REMBOBINE ?? `${site}/rembobine/`;
 const contre = process.env.CONTRE ?? `${site}/contre-exemple/`;
+const repere = process.env.REPERE ?? `${site}/repere/`;
+const asked = process.argv.slice(2);
+const wanted = (name) => !asked.length || asked.includes(name);
 const browser = await openBrowser();
 
+if (wanted("rembobine")) {
 const page = await browser.newPage();
 await page.goto(rembobine);
 const boot = await page.evaluate(async () => {
@@ -27,6 +32,9 @@ const boot = await page.evaluate(async () => {
 writeFileSync("src/boot.json", JSON.stringify(boot));
 console.log(`start-up: ${boot.text.length} characters, ${boot.gaps.reduce((a, b) => a + b, 0)} instructions`);
 
+}
+
+if (wanted("contre-exemple")) {
 const articles = {};
 for (const lang of ["fr", "en"]) {
   const view = await browser.newPage({ viewport: { width: 1500, height: 1000 }, deviceScaleFactor: 2 });
@@ -43,4 +51,36 @@ for (const lang of ["fr", "en"]) {
 }
 writeFileSync("src/articles.json", JSON.stringify(articles, null, 1));
 console.log("articles:", articles.fr.length, articles.en.length);
+}
+
+if (wanted("repere")) {
+  const query = "légitime défense de soi-même ou d'autrui";
+  const view = await browser.newPage({ locale: "fr-FR" });
+  // The page talks to its engine in a worker: listen to what comes back.
+  await view.addInitScript(() => {
+    const Real = Worker;
+    window.heard = [];
+    window.Worker = class extends Real {
+      constructor(...given) { super(...given); this.addEventListener("message", ({ data }) => heard.push(data)); }
+    };
+  });
+  await view.goto(`${repere}#q=${encodeURIComponent(query)}`);
+  await view.waitForSelector("#results ol a");
+  const law = await view.evaluate((query) => {
+    const { opened: about } = heard.find((m) => m.opened);
+    const { done, cost } = heard.findLast((m) => m.done?.windows);
+    const [first] = done.hits;
+    const code = about.codes[first.code];
+    return {
+      query, day: about.day, docs: about.docs, codes: about.codes.map((c) => [c.title, c.first]), windows: done.windows, read: done.read, held: done.held, doc: first.doc,
+      requests: cost.rounds.reduce((sum, r) => sum + r.requests, 0), bytes: cost.rounds.reduce((sum, r) => sum + r.bytes, 0),
+      article: { num: first.num, code: code.title, link: `a=${encodeURIComponent(`${code.id}/${first.num}`)}` },
+    };
+  }, query);
+  await view.click("#results ol a");
+  await view.waitForSelector("#reading h2:has-text('Article')");
+  law.article.text = await view.evaluate(() => [...document.querySelectorAll("#reading p")].map((p) => p.textContent.trim()).find((t) => t.length > 60 && !t.startsWith("En vigueur")));
+  writeFileSync("src/law.json", JSON.stringify(law));
+  console.log(`law: ${law.requests} requests, ${law.bytes} bytes, ${law.article.num} ${law.article.code}`);
+}
 await browser.close();
