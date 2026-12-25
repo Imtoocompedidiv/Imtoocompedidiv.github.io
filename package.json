@@ -1,0 +1,14 @@
+{
+  "name": "accueil",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "Imtoocompedidiv",
+  "contributors": ["Claude (Anthropic)"],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "capture": "node scripts/capture.mjs",
+    "test": "node scripts/check.mjs"
+  },
+  "devDependencies": { "playwright-core": "^1.66.1" }
+}

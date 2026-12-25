@@ -1,0 +1,93 @@
+// Everything the page says, in both languages.
+const repo = (name) => `https://github.com/Imtoocompedidiv/${name}`;
+
+export const words = {
+  fr: {
+    lang: "fr", path: "/", other: { path: "/en/", name: "English", lang: "en" },
+    title: "Imtoocompedidiv", description: "Des programmes à ouvrir dans le navigateur : cartes de pays inventés, ordinateur RISC-V rembobinable, vérificateur de protocoles.",
+    skip: "Aller au contenu", code: "Code source", contact: "Contact",
+    lead: "Des programmes à ouvrir et à vérifier.",
+    under: "Ils tournent dans le navigateur, sans serveur ni compte. Chaque dépôt donne son code et de quoi refaire ses mesures.",
+    map: {
+      alt: "Carte topographique au 1:25 000 d'un pays imaginaire, avec le nom de sa ville et la date de la feuille.",
+      image: "feuille.jpg",
+      text: ["Ce pays n'existe pas. Il a été tiré cette nuit de la date du jour, et il sera remplacé demain. Les rivières ont creusé le relief, la glace a élargi les vallées, les routes ont cherché la pente la moins chère, puis les noms se sont transmis de vallée en vallée.",
+        "Le même mot donne le même pays dans tous les navigateurs."],
+      ask: "Un nom, un mot, une date", go: "Dessiner ce pays", repo: repo("nulle-part"), name: "Nulle part", url: "/nulle-part/",
+    },
+    tape: {
+      name: "Rembobine", url: "/rembobine/", repo: repo("rembobine"),
+      text: ["Un ordinateur RISC-V complet démarre Linux dans un onglet, et garde tout son passé. On clique sur une lettre du terminal, la machine revient à l'instruction qui l'a affichée. On demande qui a écrit une valeur en mémoire, elle remonte jusqu'à la réponse.",
+        "Voici l'enregistrement d'un vrai démarrage. La bande se tire dans les deux sens."],
+      slider: "Position sur la bande", counter: "instructions exécutées", go: "Prendre les commandes", terminal: "Terminal enregistré",
+    },
+    rules: {
+      name: "Contre-exemple", url: "/contre-exemple/", repo: repo("contre-exemple"),
+      text: "Raft permet à plusieurs serveurs de tenir le même journal malgré les pannes. Barrez une de ses règles : un vérificateur explore dans l'onglet les états que le protocole peut atteindre, et rend le plus court scénario où une donnée validée se perd.",
+      ask: "Barrez un article", alt: "Diagramme espace-temps : sans l'article 2, une donnée validée est perdue en dix étapes.", go: "Ouvrir le règlement",
+    },
+    more: "Dans les autres dépôts",
+    list: [
+      ["Reprise", "Reporte un chiffrage Excel dans un bordereau révisé sans décaler les prix.", repo("reprise"), "/reprise/"],
+      ["Tamis", "Nettoie et contrôle un fichier CSV en gardant la trace de chaque transformation.", repo("tamis"), "/tamis/"],
+      ["Relais", "Livre des webhooks signés par une file persistante, avec l'historique des tentatives.", repo("relais"), "/relais/"],
+      ["Repère", "Cherche dans des documents et relie chaque citation à sa source.", repo("repere"), "/repere/"],
+      ["Qwen TTS Turbo", "Sert une voix de synthèse en flux. Premier son en 11 ms sur RTX 5090.", repo("qwen-tts-turbo")],
+      ["Legal Agent Harness", "Tient un dossier de contentieux français dans Claude Code et contrôle les actes avant dépôt.", repo("legal-agent-harness")],
+      ["Systems workbench", "Commandes signées, lumière dans un monde de voxels, reprise après panne.", repo("systems-workbench"), "/systems-workbench/"],
+    ],
+    open: "Ouvrir", see: "Code",
+    work: {
+      title: "Travailler ensemble",
+      text: ["Interfaces, intégrations d'API, outils internes et automatisations, sur un périmètre écrit. Missions à distance, 15 à 20 heures par semaine.",
+        "La prise de contact passe par une demande sur GitHub, visible publiquement. Indiquez-y comment vous joindre, sans rien de confidentiel."],
+      go: "Écrire une demande", subject: "Prise de contact", body: "Projet ou besoin :\n\nDélai souhaité :\n\nComment vous joindre :\n", sheet: "Fiche profil",
+    },
+    credits: "Nulle part, Rembobine, Contre-exemple et cette page ont été conçus et écrits par Claude (Anthropic) sur le compte Imtoocompedidiv, avec carte blanche de son propriétaire, à Noël 2026.",
+    source: "Code de cette page", all: "Tous les dépôts",
+  },
+  en: {
+    lang: "en", path: "/en/", other: { path: "/", name: "Français", lang: "fr" },
+    title: "Imtoocompedidiv", description: "Programs to open in the browser: maps of invented countries, a RISC-V computer that runs backwards, a protocol checker.",
+    skip: "Skip to content", code: "Source code", contact: "Contact",
+    lead: "Programs to open and check.",
+    under: "They run in the browser, with no server and no account. Each repository gives its code and what it takes to repeat its measurements.",
+    map: {
+      alt: "Topographic map at 1:25,000 of an imaginary country, with the name of its town and the date of the sheet.",
+      image: "sheet.jpg",
+      text: ["This country does not exist. It was drawn last night from the date, and tomorrow another will take its place. Rivers carved the relief, ice widened the valleys, roads looked for the cheapest slope, then names travelled from valley to valley.",
+        "The same word gives the same country in every browser."],
+      ask: "A name, a word, a date", go: "Draw this country", repo: repo("nulle-part"), name: "Nulle part", url: "/nulle-part/",
+    },
+    tape: {
+      name: "Rembobine", url: "/rembobine/", repo: repo("rembobine"),
+      text: ["A complete RISC-V computer starts Linux in a tab and keeps its whole past. Click a letter on the terminal and the machine goes back to the instruction that printed it. Ask who wrote a value in memory and it runs back to the answer.",
+        "This is the recording of a real start-up. The tape pulls both ways."],
+      slider: "Position on the tape", counter: "instructions executed", go: "Take the controls", terminal: "Recorded terminal",
+    },
+    rules: {
+      name: "Contre-exemple", url: "/contre-exemple/", repo: repo("contre-exemple"),
+      text: "Raft lets several servers keep the same log through failures. Strike out one of its rules: a checker explores, in the tab, the states the protocol can reach, and returns the shortest scenario in which committed data is lost.",
+      ask: "Strike out an article", alt: "Space-time diagram: without article 2, committed data is lost in ten steps.", go: "Open the rules",
+    },
+    more: "In the other repositories",
+    list: [
+      ["Reprise", "Carries prices from an Excel tender into its revised schedule without shifting them.", repo("reprise"), "/reprise/"],
+      ["Tamis", "Cleans and checks a CSV file and keeps a record of every transformation.", repo("tamis"), "/tamis/"],
+      ["Relais", "Delivers signed webhooks through a persistent queue, with the history of attempts.", repo("relais"), "/relais/"],
+      ["Repère", "Searches documents and ties each quotation to its source.", repo("repere"), "/repere/"],
+      ["Qwen TTS Turbo", "Serves a synthetic voice as a stream. First audio in 11 ms on an RTX 5090.", repo("qwen-tts-turbo")],
+      ["Legal Agent Harness", "Keeps a French litigation file inside Claude Code and checks filings before they leave.", repo("legal-agent-harness")],
+      ["Systems workbench", "Signed orders, light in a voxel world, recovery after failure.", repo("systems-workbench"), "/systems-workbench/"],
+    ],
+    open: "Open", see: "Code",
+    work: {
+      title: "Working together",
+      text: ["Interfaces, API integrations, internal tools and automation, within a written scope. Remote work, 15 to 20 hours a week.",
+        "First contact goes through a request on GitHub, which anyone can read. Say how to reach you and leave out anything confidential."],
+      go: "Write a request", subject: "First contact", body: "Project or need:\n\nTimeline:\n\nHow to reach you:\n", sheet: "Profile sheet (French)",
+    },
+    credits: "Nulle part, Rembobine, Contre-exemple and this page were designed and written by Claude (Anthropic) on the Imtoocompedidiv account, with carte blanche from its owner, at Christmas 2026.",
+    source: "Code of this page", all: "All repositories",
+  },
+};

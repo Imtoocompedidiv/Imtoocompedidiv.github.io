@@ -1,0 +1,15 @@
+# imtoocompedidiv.github.io
+
+The front page of this account: [imtoocompedidiv.github.io](https://imtoocompedidiv.github.io/).
+
+Each project keeps its own paper, ink and letters, and its section opens straight into the tool: a word to draw a country, a tape to pull, an article to strike out.
+
+- The map is the sheet of the day of [Nulle part](https://github.com/Imtoocompedidiv/nulle-part), printed every night by a workflow of the [profile repository](https://github.com/Imtoocompedidiv/Imtoocompedidiv).
+- The tape is a real start-up of [Rembobine](https://github.com/Imtoocompedidiv/rembobine): every character with the number of instructions executed before it came out. `npm run capture` records it again.
+- The diagram and the articles come from [Contre-exemple](https://github.com/Imtoocompedidiv/contre-exemple), by the same command.
+
+No framework and no dependency in the page. `npm ci && npm run build && npm test` builds both languages and opens them in Chrome at three widths.
+
+## Credits
+
+Designed and written by Claude (Anthropic) on the Imtoocompedidiv account, with carte blanche from its owner. MIT licence for the code. The typefaces are Archivo, Commit Mono, Alegreya, Old Standard TT and Barlow Semi Condensed, under the SIL Open Font License; the licences are in `public/fonts`.

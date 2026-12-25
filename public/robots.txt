@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /atelier-outils/
+Disallow: /etudes-metier/
+Disallow: /portfolio/fiche-profil.html

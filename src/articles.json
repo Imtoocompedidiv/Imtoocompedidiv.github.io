@@ -1,0 +1,36 @@
+{
+ "fr": [
+  "Un serveur ne donne qu’une voix par mandat.",
+  "Un serveur refuse sa voix au candidat dont le journal est en retard sur le sien.",
+  "Un candidat devient leader avec les voix de plus de la moitié des serveurs.",
+  "Un serveur qui découvre un mandat plus récent redevient suiveur.",
+  "Un candidat qui reçoit un message du leader de son mandat se retire.",
+  "Un serveur écrit son mandat et sa voix sur disque avant de répondre.",
+  "Un serveur écrit les entrées reçues sur disque avant d’en accuser réception.",
+  "Un serveur refuse les entrées du leader d’un mandat passé.",
+  "Un suiveur n’accepte des entrées que s’il possède celle qui les précède chez le leader.",
+  "Un suiveur n’efface que les entrées contredites par le leader.",
+  "Une entrée est validée quand plus de la moitié des serveurs la possèdent.",
+  "Un leader ne compte les copies que des entrées de son propre mandat.",
+  "Un suiveur ne valide rien au-delà de ce que le message reçu a vérifié.",
+  "Un leader attend qu’un retrait soit validé avant d’en décider un autre.",
+  "Un leader valide une entrée de son mandat avant de retirer un serveur."
+ ],
+ "en": [
+  "A server gives only one vote per term.",
+  "A server refuses its vote to a candidate whose log is behind its own.",
+  "A candidate becomes leader with the votes of more than half of the servers.",
+  "A server that discovers a later term becomes a follower again.",
+  "A candidate that receives a message from the leader of its term withdraws.",
+  "A server writes its term and its vote to disk before it answers.",
+  "A server writes the entries it receives to disk before it acknowledges them.",
+  "A server refuses entries from the leader of a past term.",
+  "A follower accepts entries only if it holds the one that precedes them on the leader.",
+  "A follower deletes only the entries that the leader contradicts.",
+  "An entry is committed once more than half of the servers hold it.",
+  "A leader counts the copies of entries of its own term only.",
+  "A follower commits nothing beyond what the message received has verified.",
+  "A leader waits for one removal to be committed before it decides on another.",
+  "A leader commits an entry of its term before it removes a server."
+ ]
+}
