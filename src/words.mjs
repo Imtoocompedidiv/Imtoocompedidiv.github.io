@@ -29,7 +29,7 @@ export const words = {
     cut: {
       name: "Relais", url: "/relais/", repo: repo("relais"),
       text: ["Un service qui livre des événements d'un programme à l'autre. Dès qu'il a dit oui à l'un d'eux, il ne le perd plus, même si quelqu'un se prend les pieds dans le câble.",
-        "Un simulateur a fait vivre le vrai programme cent millions de fois, avec 276 millions de coupures de courant, sans qu'il manque à sa parole."],
+        "Un simulateur a fait vivre son moteur cent millions de fois, avec 276 millions de coupures de courant, sans qu'il manque à sa parole."],
       on: "Débrancher", off: "Rebrancher", cache: "Dans le cache du système", platter: "Sur le disque", gone: "Vide.",
       go: "Suivre la reprise dans la page", open: "Ouvrir la machine",
     },
@@ -85,7 +85,7 @@ export const words = {
     cut: {
       name: "Relais", url: "/relais/", repo: repo("relais"),
       text: ["A service that delivers events from one program to another. Once it has said yes to one of them, it no longer loses it, even if somebody trips over the cable.",
-        "A simulator made the real program live a hundred million times, with 276 million power cuts, and it never broke its word."],
+        "A simulator made its engine live a hundred million times, with 276 million power cuts, and it never broke its word."],
       on: "Pull the plug", off: "Plug it back in", cache: "In the cache of the system", platter: "On the disk", gone: "Empty.",
       go: "Follow the recovery in the page", open: "Open the machine",
     },
