@@ -7,6 +7,7 @@ const escape = (text) => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;
 const paragraphs = (list) => [list].flat().map((text) => `<p>${escape(text)}</p>`).join("\n");
 const boot = JSON.parse(read("src/boot.json"));
 const articles = JSON.parse(read("src/articles.json"));
+const cut = JSON.parse(read("src/cut.json"));
 const law = JSON.parse(read("src/law.json"));
 const profile = "https://github.com/Imtoocompedidiv";
 const daily = "https://raw.githubusercontent.com/Imtoocompedidiv/Imtoocompedidiv/feuille/";
@@ -39,6 +40,10 @@ const named = law.codes.map(([title, first], i) => ({ title, first, wide: (law.c
   .map(({ title, first }) => `<span style="left:${((first / law.docs) * 100).toFixed(2)}%">${escape(title.replace(/^Code (général )?(de l'|de la |des |du |de )?/, ""))}</span>`).join("");
 const band = `<div class="names" lang="fr" aria-hidden="true">${named}</div>
 <svg viewBox="0 0 ${law.windows.length} ${TALL}" preserveAspectRatio="none" aria-hidden="true"><path class="edge" d="${edges}"/><path class="passed" d="${bars("passed")}"/><path class="read" d="${bars("read")}"/></svg>`;
+
+// The bytes of Relais, as its own page draws them.
+const bytes = (lines) => lines.map((runs) => `<div>${runs.map(({ kind, text, first, tag }) =>
+  `<span class="${kind}${first ? " first" : ""}">${tag ? `<b>${escape(tag)}</b>` : ""}${escape(text)}</span>`).join("")}</div>`).join("");
 
 function page(t) {
   const request = `${profile}/Imtoocompedidiv/issues/new?title=${encodeURIComponent(t.work.subject)}&body=${encodeURIComponent(t.work.body)}`;
@@ -109,6 +114,21 @@ function page(t) {
 ${rules}
 </ol></div>
 <div class="drawing"><a href="${t.rules.url}#art=2&amp;lang=${t.lang}"><img src="/diagram-${t.lang}.png" alt="${escape(t.rules.alt)}" width="${SIZE[t.lang][0]}" height="${SIZE[t.lang][1]}" loading="lazy"></a>${links(t.rules)}</div>
+</div>
+</section>
+
+<section class="cut" aria-labelledby="cut">
+<div class="wide">
+<div class="text"><h2 id="cut">${t.cut.name}</h2>${paragraphs(t.cut.text)}
+<div class="power"><button type="button" id="plug" data-off="${escape(t.cut.off)}" data-on="${escape(t.cut.on)}">${escape(t.cut.on)}</button>
+<svg viewBox="0 0 180 72" width="180" height="72" aria-hidden="true"><path class="cord in" d="M60 36C100 42 120 36 180 36"/><path class="cord out" d="M104 52C124 56 140 44 180 36"/><rect class="wall" x="1" y="6" width="12" height="60" rx="2"/><rect class="wall" x="11" y="16" width="8" height="40" rx="2"/><g><path class="pins" d="M6 29h16M6 43h16"/><path d="M20 18h16q12 0 16 10h8v16h-8q-4 10-16 10H20z"/></g></svg></div>
+</div>
+<div class="machine">
+<div id="happens" aria-live="polite">${["before", "after"].map((when) => `<div data-when="${when}"${when === "after" ? " hidden" : ""}>${paragraphs(cut[t.lang][when].story)}</div>`).join("")}</div>
+<div class="cache"><h3>${escape(t.cut.cache)}</h3><div class="bytes" data-when="before" aria-hidden="true">${bytes(cut[t.lang].before.cache)}</div><p data-when="after" hidden>${escape(t.cut.gone)}</p></div>
+<div class="disk"><h3>${escape(t.cut.platter)}</h3>${["before", "after"].map((when) => `<div class="bytes" data-when="${when}"${when === "after" ? " hidden" : ""} aria-hidden="true">${bytes(cut[t.lang][when].platter)}</div>`).join("")}</div>
+<p class="links"><a class="main" data-when="before" href="${t.cut.url}">${escape(t.cut.open)}</a><a class="main" data-when="after" hidden href="${t.cut.url}${escape(cut.link)}">${escape(t.cut.go)}</a> <a href="${t.cut.repo}">${escape(t.code)}</a></p>
+</div>
 </div>
 </section>
 

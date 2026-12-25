@@ -5,6 +5,14 @@ form.addEventListener("submit", (event) => {
   location.href = `${form.getAttribute("action")}#${encodeURIComponent(form.seed.value.trim())}`;
 });
 
+// The whole band is the machine: without current, only the disk is left.
+const plug = document.querySelector("#plug");
+plug.addEventListener("click", () => {
+  const off = document.querySelector(".cut").classList.toggle("off");
+  plug.textContent = off ? plug.dataset.off : plug.dataset.on;
+  for (const part of document.querySelectorAll(".cut [data-when]")) part.hidden = (part.dataset.when === "after") !== off;
+});
+
 // A question goes on in the codes.
 const law = document.querySelector(".law form");
 law.addEventListener("submit", (event) => {

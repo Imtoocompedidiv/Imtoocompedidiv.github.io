@@ -11,6 +11,9 @@
 @font-face { font-family: "Inria Sans"; font-weight: 700; src: url(/fonts/inria-sans-latin-700-normal.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: "Inria Serif"; src: url(/fonts/inria-serif-latin-400-normal.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: "Inria Serif"; font-weight: 700; src: url(/fonts/inria-serif-latin-700-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: B612; src: url(/fonts/b612-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: B612; font-weight: 700; src: url(/fonts/b612-latin-700-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "B612 Mono"; src: url(/fonts/b612-mono-latin-400-normal.woff2) format("woff2"); font-display: swap; }
 
 /* Each section keeps the paper, the ink and the letters of the project it
    opens. What belongs to the account itself is in Archivo, black on white. */
@@ -23,6 +26,7 @@ img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--focus, #14508f); outline-offset: 3px; }
+[hidden] { display: none !important; }
 .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .wide { max-width: 1440px; margin-inline: auto; padding-inline: var(--edge); }
 .skip { position: absolute; left: 0; top: -60px; background: #fff; padding: 12px 20px; z-index: 2; }
@@ -91,6 +95,48 @@ a:hover { text-decoration-thickness: 2px; }
 .rules .links { font: 500 18px/1.4 "Barlow Semi Condensed", "Arial Narrow", sans-serif; }
 .rules .main { font-weight: 500; }
 
+.cut { background: #ffd21f; color: #12161d; font: 17px/1.5 B612, "Segoe UI", system-ui, sans-serif; --action: #12161d; --action-dark: #0c2f73; --focus: #0c2f73; transition: background-color 0.35s, color 0.35s; }
+.cut.off { background: #33373e; color: #fff; --action: #ffd21f; --action-dark: #ffe77d; --focus: #ffd21f; }
+.cut > .wide { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 32px 56px; padding-block: 64px; }
+.cut h2 { font-size: clamp(42px, 4.6vw, 66px); line-height: 1; margin-bottom: 20px; }
+.cut .text { max-width: 54ch; }
+.power { display: flex; align-items: center; margin-top: 28px; }
+#plug { font: 700 19px/1.2 B612, "Segoe UI", system-ui, sans-serif; min-width: 11em; padding: 16px 20px; border: 2px solid #12161d; border-radius: 4px; background: #fff; color: #12161d; cursor: pointer; }
+#plug:hover { background: #ffe77d; }
+.power svg { margin-left: 20px; flex: 1; min-width: 0; overflow: visible; }
+.power path { fill: #12161d; }
+.power .cord { fill: none; stroke: #12161d; stroke-width: 7; }
+.power .out, .off .power .in { display: none; }
+.off .power .out { display: inline; }
+.power .pins { fill: none; stroke: #525c69; stroke-width: 4; }
+.wall { fill: #edf0f3; stroke: #12161d; stroke-width: 2; }
+.power g { transition: transform 0.26s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.off .power g { transform: translate(44px, 14px) rotate(8deg); }
+.off .power path { fill: #0b0d11; }
+.off .power .cord { fill: none; stroke: #0b0d11; }
+.off .power .pins { fill: none; stroke: #aeb6c1; }
+.machine { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; align-content: start; }
+#happens { grid-column: 1 / -1; min-height: 5.6em; padding-bottom: 16px; font-size: 19px; line-height: 1.45; }
+.machine h3 { font-size: 17px; margin-bottom: 10px; }
+.cache, .disk { padding: 18px 20px 24px; }
+.cache { background: #ffde55; }
+.off .cache { background: #3f444d; }
+.disk { background: #0c2f73; color: #fff; }
+.bytes { font: 13px/24px "B612 Mono", Consolas, monospace; container-type: inline-size; }
+.bytes div { display: flex; height: 25px; font-size: min(15px, 5.1cqw); }
+.bytes span { position: relative; height: 24px; white-space: pre; background: var(--byte); }
+.bytes b { position: absolute; left: 6px; font-family: B612, "Segoe UI", system-ui, sans-serif; }
+.cache { --byte: #ffe77d; }
+.cache .dirty { --byte: #fff; }
+.disk { --byte: #08225a; }
+.bytes .void { --byte: transparent; }
+.bytes .missing { background: repeating-linear-gradient(135deg, transparent 0 5px, #3f62ab 5px 6px); }
+.bytes .unfinished { --byte: #d3d8df; color: #12161d; }
+.cache .first { box-shadow: inset 2px 0 #12161d; }
+.disk .first { box-shadow: inset 2px 0 #ffd21f; }
+.machine .links { grid-column: 1 / -1; }
+.off .main { color: #12161d; }
+
 .law { background: #1c2842; color: #fff; font: 18px/1.45 "Inria Sans", system-ui, sans-serif; --focus: #ffd629; }
 .law > .wide { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 32px 56px; padding-block: 64px 48px; }
 .law h2 { font: 700 clamp(40px, 4.4vw, 62px)/1 "Inria Serif", Georgia, serif; margin-bottom: 20px; }
@@ -131,13 +177,14 @@ footer a + a { margin-left: 20px; }
   .map h2 { grid-column: 1 / -1; }
 }
 @media (max-width: 800px) {
-  .lead, .map .wide, .tape > .wide, .law > .wide, .work { grid-template-columns: minmax(0, 1fr); }
+  .lead, .map .wide, .tape > .wide, .cut > .wide, .law > .wide, .work { grid-template-columns: minmax(0, 1fr); }
   .lead { padding-block: 12px 32px; }
   .top .wide { flex-wrap: wrap; padding-block: 14px; }
   .top nav { gap: 16px; }
   .drawing > a { display: block; overflow-x: auto; }
   .drawing img { width: 620px; max-width: none; }
-  .map .wide, .tape > .wide, .rules > .wide, .law > .wide { padding-block: 36px 44px; }
+  .map .wide, .tape > .wide, .rules > .wide, .cut > .wide, .law > .wide { padding-block: 36px 44px; }
+  .machine { grid-template-columns: minmax(0, 1fr); }
   .law form div { flex-wrap: wrap; }
   .law input, .law button { flex: 1 1 100%; }
   .law svg { height: 64px; }
@@ -150,4 +197,4 @@ footer a + a { margin-left: 20px; }
   .more .links { justify-content: start; }
   footer a + a { margin-left: 16px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .book s { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .book s, .cut, .power g { transition: none; } }
