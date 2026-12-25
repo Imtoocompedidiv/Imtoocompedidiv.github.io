@@ -34,7 +34,6 @@ export const words = {
       ["Repère", "Cherche dans des documents et relie chaque citation à sa source.", repo("repere"), "/repere/"],
       ["Qwen TTS Turbo", "Sert une voix de synthèse en flux. Premier son en 11 ms sur RTX 5090.", repo("qwen-tts-turbo")],
       ["Legal Agent Harness", "Tient un dossier de contentieux français dans Claude Code et contrôle les actes avant dépôt.", repo("legal-agent-harness")],
-      ["Systems workbench", "Commandes signées, lumière dans un monde de voxels, reprise après panne.", repo("systems-workbench"), "/systems-workbench/"],
     ],
     open: "Ouvrir", see: "Code",
     work: {
@@ -78,7 +77,6 @@ export const words = {
       ["Repère", "Searches documents and ties each quotation to its source.", repo("repere"), "/repere/"],
       ["Qwen TTS Turbo", "Serves a synthetic voice as a stream. First audio in 11 ms on an RTX 5090.", repo("qwen-tts-turbo")],
       ["Legal Agent Harness", "Keeps a French litigation file inside Claude Code and checks filings before they leave.", repo("legal-agent-harness")],
-      ["Systems workbench", "Signed orders, light in a voxel world, recovery after failure.", repo("systems-workbench"), "/systems-workbench/"],
     ],
     open: "Open", see: "Code",
     work: {

@@ -1,190 +1,53 @@
 <!doctype html>
 <html lang="fr">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="robots" content="noindex, follow" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Fiche profil · Développement web et automatisation</title>
-    <style>
-      body {
-        font:
-          15px/1.7 system-ui,
-          sans-serif;
-        color: #17243b;
-        max-width: 800px;
-        padding: 42px 25px;
-        margin: auto;
-      }
-      h1 {
-        font-size: 40px;
-        letter-spacing: -2px;
-        line-height: 1.1;
-        margin-bottom: 14px;
-      }
-      h2 {
-        font-size: 21px;
-        margin-top: 33px;
-      }
-      h3 {
-        font-size: 16px;
-        margin-bottom: 5px;
-      }
-      p {
-        margin-top: 6px;
-      }
-      a {
-        color: #3449ef;
-      }
-      small {
-        color: #53647d;
-      }
-      .top {
-        display: flex;
-        justify-content: space-between;
-        gap: 30px;
-      }
-      .print {
-        padding: 10px 18px;
-        cursor: pointer;
-        color: #17243b;
-        background: #edf2fb;
-        border: 1px solid #c8d8f3;
-        border-radius: 4px;
-        font: inherit;
-      }
-      footer {
-        border-top: 1px solid #ddd;
-        margin-top: 35px;
-        padding-top: 16px;
-        font-size: 12px;
-      }
-      @media print {
-        body {
-          padding: 0;
-          font-size: 11px;
-          max-width: none;
-        }
-        .print,
-        .back {
-          display: none;
-        }
-        h1 {
-          font-size: 30px;
-        }
-        h2 {
-          margin-top: 20px;
-        }
-        a {
-          color: inherit;
-          text-decoration: none;
-        }
-        @page {
-          size: A4;
-          margin: 18mm;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <div class="top">
-      <a class="back" href="./">← Retour au portfolio</a
-      ><button class="print" onclick="window.print()">Imprimer / PDF</button>
-    </div>
-    <h1>Fiche profil</h1>
-    <p>Développement web · Intégrations API · Automatisation</p>
-    <p>
-      <a href="./#contact">Prendre contact</a><br />Missions à distance |
-      Disponibilité : 15 à 20 h par semaine
-    </p>
-    <h2>Profil</h2>
-    <p>
-      Développeur autodidacte depuis environ deux ans, au travers de projets
-      personnels. Recherche de collaborations avec des agences sur des
-      périmètres définis : interfaces, connecteurs, outils internes et
-      automatisations.
-    </p>
-    <h2>Projets personnels — code public</h2>
-    <h3>Tamis — React, TypeScript, Web Worker</h3>
-    <p>
-      Nettoyage de fichiers CSV dans le navigateur : parseur dédié,
-      normalisation, déduplication, historique annulable et rapport des
-      transformations. 21 tests.<br />
-      <a href="https://imtoocompedidiv.github.io/tamis/">Essayer Tamis</a> ·
-      <a href="https://github.com/Imtoocompedidiv/tamis"
-        >Code et documentation</a
-      >
-    </p>
-    <h3>Relais — Node.js, SQLite, HMAC</h3>
-    <p>
-      File persistante de webhooks : idempotence, leases transactionnels,
-      signature, nouvelles tentatives et journal de livraison. Serveur
-      exécutable et démonstration interactive simulée. 12 tests.<br />
-      <a href="https://imtoocompedidiv.github.io/relais/">Essayer Relais</a> ·
-      <a href="https://github.com/Imtoocompedidiv/relais"
-        >Code et documentation</a
-      >
-    </p>
-    <h3>Repère — React, TypeScript, IndexedDB</h3>
-    <p>
-      Recherche BM25 dans des textes, citations rattachées aux lignes et
-      empreintes SHA-256 pour détecter les sources modifiées. Export Markdown,
-      sauvegarde et restauration du dossier. 8 tests.<br />
-      <a href="https://imtoocompedidiv.github.io/repere/">Essayer Repère</a> ·
-      <a href="https://github.com/Imtoocompedidiv/repere"
-        >Code et documentation</a
-      >
-    </p>
-    <h3>Asana Project Ops — Python, API REST</h3>
-    <p>
-      Module créé pour le concours RailCall en août 2026, autour de l’API Asana.
-      Dix commandes métier avec validation des écritures, déduplication et
-      contrôle de concurrence. Vérification locale : 29 tests réussis, 6 ignorés
-      faute d’environnement Station.<br /><a
-        href="https://github.com/Imtoocompedidiv/railcall-asana-project-ops"
-        >github.com/Imtoocompedidiv/railcall-asana-project-ops</a
-      >
-    </p>
-    <h3>TaskMarket Guard — Node.js, CLI</h3>
-    <p>
-      Plugin créé en août 2026 autour du CLI officiel de TaskMarket. Préparation
-      d’actions, validation liée au contenu exact, contrôles avant exécution et
-      protection contre l’interpolation shell. 11 tests locaux réussis avec un
-      CLI simulé.<br /><a
-        href="https://github.com/Imtoocompedidiv/codex-taskmarket-plugin"
-        >github.com/Imtoocompedidiv/codex-taskmarket-plugin</a
-      >
-    </p>
-    <h3>Qwen TTS Turbo — Python, WebSocket, CUDA</h3>
-    <p>
-      Intégration expérimentale : modèle Qwen3-TTS et kernel CUDA issu de
-      <a href="https://github.com/jayanth-kumar-morem/qwen-megakernel-tts"
-        >qwen-megakernel-tts</a
-      >
-      (crédits amont : AlpinDale et MegaQwen). Le travail présenté porte sur
-      leur adaptation et le serveur de streaming, ses caches et sa surveillance.
-      Benchmarks GPU non réexécutés pour cette présentation.<br /><a
-        href="https://github.com/Imtoocompedidiv/qwen-tts-turbo"
-        >github.com/Imtoocompedidiv/qwen-tts-turbo</a
-      >
-    </p>
-    <h3>Portfolio et atelier interactif — React, TypeScript</h3>
-    <p>
-      Interface responsive et démonstration locale d’un workflow : préparation,
-      validation, détection de conflits et reçus idempotents. Moteur
-      déterministe testé, code et CI publics.<br /><a
-        href="https://imtoocompedidiv.github.io/portfolio/"
-        >imtoocompedidiv.github.io/portfolio/</a
-      >
-    </p>
-    <h2>Collaboration</h2>
-    <p>
-      Cadrage écrit, livraisons relisibles, tests ciblés et documentation.
-      Statut permettant de facturer à créer avant le démarrage d’une prestation
-      ; modalités à convenir ensemble.
-    </p>
-    <footer>
-      Profil établi le 16 septembre 2026. Les réalisations présentées sont des
-      projets personnels, sans références clients revendiquées.
-    </footer>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, follow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche profil · Imtoocompedidiv</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: Archivo; font-weight: 100 900; src: url(/fonts/archivo.woff2) format("woff2"); }
+body { font: 16px/1.55 Archivo, "Helvetica Neue", Arial, sans-serif; color: #17191a; max-width: 760px; margin: auto; padding: 40px 24px 64px; }
+nav { display: flex; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
+button { font: inherit; padding: 8px 14px; border: 1px solid #17191a; background: #fff; color: inherit; cursor: pointer; }
+button:hover { background: #eceeed; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid #14508f; outline-offset: 3px; }
+h1 { font-size: 40px; line-height: 1.05; letter-spacing: -0.02em; font-weight: 650; margin: 0 0 12px; }
+h2 { font-size: 21px; font-weight: 650; margin: 36px 0 8px; padding-top: 14px; border-top: 2px solid #17191a; }
+h3 { font-size: 17px; font-weight: 650; margin: 20px 0 2px; }
+p { margin: 0 0 8px; }
+.url { display: none; }
+footer { margin-top: 36px; padding-top: 14px; border-top: 1px solid #c9cccb; color: #54595a; font-size: 14px; }
+@media print { body { padding: 0; font-size: 11pt; max-width: none; } nav { display: none; } h1 { font-size: 26pt; } .url { display: inline; } h2, h3 { break-after: avoid; } }
+</style>
+</head>
+<body>
+<nav><a href="/">Retour à l'accueil</a><button onclick="print()">Imprimer ou enregistrer en PDF</button></nav>
+<main>
+<h1>Développement web, intégrations d'API et automatisation</h1>
+<p>Missions à distance, 15 à 20 heures par semaine. <a href="/#contact">Prendre contact</a><span class="url"> : imtoocompedidiv.github.io/#contact</span></p>
+
+<h2>Profil</h2>
+<p>Développeur autodidacte, formé par des projets personnels. Recherche des collaborations avec des agences sur des périmètres définis : interfaces, connecteurs, outils internes et automatisations.</p>
+
+<h2>Projets personnels, code public</h2>
+<h3>Qwen TTS Turbo · Python, WebSocket, CUDA</h3>
+<p>Serveur de synthèse vocale en flux autour de Qwen3-TTS. Premier son en 11 ms, médiane mesurée sur RTX 5090. Le noyau CUDA vient des travaux d'AlpinDale et de Jayanth Kumar Morem ; l'apport porte sur la correction d'un blocage du GPU, le serveur, ses caches et sa surveillance.<br><a href="https://github.com/Imtoocompedidiv/qwen-tts-turbo">github.com/Imtoocompedidiv/qwen-tts-turbo</a></p>
+<h3>Legal Agent Harness · Python, Claude Code</h3>
+<p>Plugin pour le contentieux français : dossier persistant, contrôle des actes avant dépôt, pseudonymisation des pièces. Sur 260 décisions publiques qui n'ont servi à écrire aucune règle, il retrouve l'issue réelle dans 81&nbsp;% des cas.<br><a href="https://github.com/Imtoocompedidiv/legal-agent-harness">github.com/Imtoocompedidiv/legal-agent-harness</a></p>
+<h3>Asana Project Ops · Python, API REST</h3>
+<p>Module créé pour le concours RailCall en août 2026. Dix commandes métier avec validation des écritures, déduplication et contrôle de concurrence.<br><a href="https://github.com/Imtoocompedidiv/railcall-asana-project-ops">github.com/Imtoocompedidiv/railcall-asana-project-ops</a></p>
+<h3>TaskMarket Guard · Node.js, ligne de commande</h3>
+<p>Garde-fou autour du client officiel de TaskMarket : l'action est préparée, validée sur son contenu exact, puis exécutée.<br><a href="https://github.com/Imtoocompedidiv/codex-taskmarket-plugin">github.com/Imtoocompedidiv/codex-taskmarket-plugin</a></p>
+
+<h2>Travail avec Claude</h2>
+<p>Depuis le 25 décembre 2026, Claude (Anthropic) a carte blanche sur une partie du compte. Les programmes qu'il a conçus et écrits portent cette mention dans leur dépôt.<br><a href="/">imtoocompedidiv.github.io</a></p>
+
+<h2>Collaboration</h2>
+<p>Cadrage écrit, livraisons relisibles, tests ciblés et documentation. Le statut permettant de facturer sera créé avant le démarrage d'une prestation, selon des modalités à convenir ensemble.</p>
+</main>
+<footer>Fiche établie le 16 septembre 2026, mise à jour le 25 décembre 2026. Projets personnels, sans référence client revendiquée.</footer>
+</body>
 </html>
