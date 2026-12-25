@@ -11,6 +11,7 @@ const articles = JSON.parse(read("src/articles.json"));
 const cut = JSON.parse(read("src/cut.json"));
 const merge = JSON.parse(read("src/merge.json"));
 const law = JSON.parse(read("src/law.json"));
+const sieve = JSON.parse(read("src/sieve.json"));
 const profile = "https://github.com/Imtoocompedidiv";
 const daily = "https://raw.githubusercontent.com/Imtoocompedidiv/Imtoocompedidiv/feuille/";
 const total = boot.gaps.reduce((sum, gap) => sum + gap, 0);
@@ -47,6 +48,9 @@ const band = `<div class="names" lang="fr" aria-hidden="true">${named}</div>
 const stitched = read("src/reprise.svg").replace(/<title>.*?<\/title>\s*/, "").replace("<svg ", '<svg aria-hidden="true" ')
   .replace('stroke="#27457f"', 'class="b"').replace('stroke="#a3243b"', 'class="a"');
 
+// The mesh of Tamis: marks at the round amounts among the bounds of its piles.
+const marks = [10, 100, 1000, 10000].map((amount) => [amount, (sieve.bounds.indexOf(amount) + 1) / sieve.counts.length]);
+
 // The bytes of Relais, as its own page draws them.
 const bytes = (lines) => lines.map((runs) => `<div>${runs.map(({ kind, text, first, tag }) =>
   `<span class="${kind}${first ? " first" : ""}">${tag ? `<b>${escape(tag)}</b>` : ""}${escape(text)}</span>`).join("")}</div>`).join("");
@@ -74,7 +78,7 @@ function page(t) {
 </head>`;
   const links = (item) => `<p class="links"><a class="main" href="${item.url}">${escape(item.go)}</a> <a href="${item.repo}">${escape(t.code)}</a></p>`;
   const rules = articles[t.lang].map((text, i) => `<li${i === 1 ? ' class="struck"' : ""}><a href="${t.rules.url}#art=${i + 1}&amp;lang=${t.lang}"><span><s>${escape(text)}</s></span></a></li>`).join("\n");
-  const count = (n) => n.toLocaleString(t.lang === "fr" ? "fr-FR" : "en-US").replace(/\s/g, " ");
+  const count = (n) => n.toLocaleString(t.lang === "fr" ? "fr-FR" : "en-US").replace(/\s/g, "\u00a0");
   const facts = { query: law.query, docs: count(law.docs), bytes: count(Math.round(law.bytes / 1000)), read: count(law.read), held: count(law.held) };
   const others = t.list.map(([name, text, repo, site]) => `<li><h3>${escape(name)}</h3><p>${escape(text)}</p><p class="links">${site ? `<a href="${site}">${escape(t.open)}<span class="hidden"> ${escape(name)}</span></a> ` : ""}<a href="${repo}">${escape(t.see)}<span class="hidden"> ${escape(name)}</span></a></p></li>`).join("\n");
   return `${head}
@@ -138,6 +142,26 @@ ${rules}
 </div>
 </section>
 
+<section class="sieve" aria-labelledby="sieve">
+<canvas aria-hidden="true"></canvas>
+<div class="wide">
+<div class="text"><h2 id="sieve">${t.sieve.name}</h2>${paragraphs(t.sieve.text(count(sieve.rows)))}</div>
+<form>
+<label for="word">${escape(t.sieve.ask)}</label>
+<div><input id="word" name="word" type="search" autocomplete="off" spellcheck="false"><button>${escape(t.sieve.go)}</button></div>
+<p>${t.sieve.words.map((word) => `<button type="button" data-word="${word}">${word}</button>`).join(" ")}</p>
+<output for="word" data-says="${escape(JSON.stringify({ ...t.sieve.says, all: t.sieve.says.all.replace("{n}", count(sieve.rows)) }))}">${escape(t.sieve.says.all.replace("{n}", count(sieve.rows)))}</output><small></small>
+</form>
+</div>
+<div class="heap" role="img" aria-label="${escape(t.sieve.heap)}"></div>
+<div class="under">
+<p class="marks" aria-hidden="true">${marks.map(([amount, at]) => `<span style="left:${(at * 100).toFixed(2)}%">${count(amount)} €</span>`).join("")}</p>
+<div class="wide"><table aria-label="${escape(t.sieve.first)}"><tbody>${sieve.first.map((cells) => `<tr>${cells.map((text) => `<td>${escape(text)}</td>`).join("")}</tr>`).join("")}</tbody></table>
+<p class="links"><a class="main" href="${t.sieve.url}">${escape(t.sieve.open)}</a> <a href="${t.sieve.repo}">${escape(t.code)}</a></p></div>
+</div>
+<script type="application/json" id="ledger">${JSON.stringify({ counts: sieve.counts, column: sieve.column, rows: sieve.rows, bytes: sieve.bytes, shown: { length: sieve.first.length, columns: sieve.columns } })}</script>
+</section>
+
 <section class="law" aria-labelledby="law">
 <div class="wide">
 <div class="text"><h2 id="law">${t.law.name}</h2>${paragraphs(t.law.text)}<p class="links"><a href="${t.law.repo}">${escape(t.code)}</a></p></div>
@@ -181,6 +205,7 @@ ${others}
 </main>
 <footer class="wide"><p>${escape(t.credits)}</p><p><a href="${profile}/Imtoocompedidiv.github.io">${escape(t.source)}</a> <a href="${profile}?tab=repositories">${escape(t.all)}</a></p></footer>
 <script type="module" src="/app.js"></script>
+<script type="module" src="/sieve.js"></script>
 </body>
 </html>
 `;
@@ -194,6 +219,6 @@ const out = new URL("../dist/", import.meta.url);
 rmSync(out, { recursive: true, force: true });
 mkdirSync(new URL("en/", out), { recursive: true });
 cpSync(new URL("../public/", import.meta.url), out, { recursive: true });
-for (const file of ["style.css", "app.js", "sheet.js", "boot.json"]) cpSync(new URL(`../src/${file}`, import.meta.url), new URL(file, out));
+for (const file of ["style.css", "app.js", "sheet.js", "sieve.js", "boot.json"]) cpSync(new URL(`../src/${file}`, import.meta.url), new URL(file, out));
 writeFileSync(new URL("index.html", out), page(words.fr));
 writeFileSync(new URL("en/index.html", out), page(words.en));

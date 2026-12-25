@@ -1,6 +1,7 @@
 // Opens both versions at three widths and fails on anything a visitor would
 // trip over: an error, a missing file, a page wider than the screen, a dead
-// anchor, a tape that does not move.
+// anchor, a tape that does not move. The sieve asks for the engine of Tamis,
+// which comes from its site, or from the address in TAMIS.
 import http from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join } from "node:path";
@@ -8,9 +9,15 @@ import { openBrowser } from "./browser.mjs";
 
 const root = new URL("../dist/", import.meta.url).pathname.replace(/^\/([A-Z]:)/, "$1");
 const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg" };
+const tamis = process.env.TAMIS ?? "https://imtoocompedidiv.github.io/tamis/";
 const server = http.createServer(async (request, response) => {
   const path = decodeURIComponent(new URL(request.url, "http://local").pathname);
   try {
+    if (path.startsWith("/tamis/")) {
+      const answer = await fetch(new URL(path.slice(7), tamis));
+      response.writeHead(answer.status, { "content-type": answer.headers.get("content-type") }).end(new Uint8Array(await answer.arrayBuffer()));
+      return;
+    }
     const file = join(root, path.endsWith("/") ? `${path}index.html` : path);
     const body = await readFile(file);
     response.writeHead(200, { "content-type": types[extname(file)] ?? "application/octet-stream" }).end(body);
@@ -53,6 +60,14 @@ for (const path of ["/", "/en/"]) for (const width of [360, 820, 1440]) {
   if ((await total()) !== "417300" || (await page.locator(".torn, .asked").count())) say("the answers do not settle the merge");
   const cropped = await page.evaluate(() => [...document.querySelectorAll(".sheet td, .torn span")].filter((cell) => cell.scrollWidth > cell.clientWidth + 1).map((cell) => cell.textContent));
   if (cropped.length) say(`cropped cells: ${cropped}`);
+  if (width !== 820) {
+    const says = (text) => page.waitForFunction((text) => document.querySelector(".sieve output").textContent.replace(/\D/g, "").startsWith(text), text, { timeout: 90000 });
+    await page.click('[data-word="geneve"]');
+    await says("60826");
+    if (!(await page.locator(".sieve tbody").innerText()).includes("Agathe Robert")) say("the sieve does not show what it kept");
+    await page.fill("#word", "");
+    await says("1648405");
+  }
   await page.fill("#query", "bail d'habitation & congé");
   await page.route("**/repere/**", (route) => route.fulfill({ body: "ok" }));
   await Promise.all([page.waitForURL(/repere\/#q=bail%20d'habitation%20%26%20cong%C3%A9$/), page.click(".law button")]);

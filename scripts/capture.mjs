@@ -1,7 +1,7 @@
 // Takes from the projects' own pages what the home page shows of them: the
 // recording of a start-up of Rembobine, the articles and one diagram of
-// Contre-exemple, one answer of Repère, one power cut of Relais, one merge of
-// Reprise. Run it again when one of them changes, with their names to take only
+// Contre-exemple, one answer of Repère, one power cut of Relais, the ledger of
+// Tamis, one merge of Reprise. Run it again when one of them changes, with their names to take only
 // those. The merge is made by the engine of a checkout of Reprise, beside this
 // one or at REPRISE.
 import { readFileSync, writeFileSync } from "node:fs";
@@ -13,6 +13,7 @@ const rembobine = process.env.REMBOBINE ?? `${site}/rembobine/`;
 const contre = process.env.CONTRE ?? `${site}/contre-exemple/`;
 const repere = process.env.REPERE ?? `${site}/repere/`;
 const relais = process.env.RELAIS ?? `${site}/relais/`;
+const tamis = process.env.TAMIS ?? `${site}/tamis/`;
 const asked = process.argv.slice(2);
 const wanted = (name) => !asked.length || asked.includes(name);
 const browser = await openBrowser();
@@ -120,6 +121,26 @@ if (wanted("relais")) {
   }
   writeFileSync("src/cut.json", JSON.stringify(cut));
   console.log("cut:", cut.fr.after.story.join(" "));
+}
+
+if (wanted("tamis")) {
+  const view = await browser.newPage();
+  await view.goto(tamis);
+  const sieve = await view.evaluate(async () => {
+    const { startEngine } = await import(new URL("engine/client.js", location.href).href);
+    let known;
+    const engine = await startEngine((event) => { if (event.type !== "progress") known = event; });
+    const bytes = await engine.ledgerSize(200e6);
+    const { names } = await engine.open({ ledger: bytes });
+    await engine.want({});
+    const column = names.indexOf("amount");
+    const columns = ["date", "customer", "product", "city", "amount"].map((name) => names.indexOf(name));
+    const { counts, bounds } = known.columns[column].histogram;
+    const first = (await engine.window(0, 6)).map(({ cells }) => columns.map((at) => cells[at]));
+    return { bytes, rows: known.rows, column, counts: [...counts], bounds: [...bounds], columns, first };
+  });
+  writeFileSync("src/sieve.json", JSON.stringify(sieve));
+  console.log(`sieve: ${sieve.rows} rows of ${sieve.bytes} bytes in ${sieve.counts.length} piles`);
 }
 
 if (wanted("reprise")) {

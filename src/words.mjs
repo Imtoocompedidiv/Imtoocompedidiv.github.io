@@ -4,7 +4,7 @@ const repo = (name) => `https://github.com/Imtoocompedidiv/${name}`;
 export const words = {
   fr: {
     lang: "fr", path: "/", other: { path: "/en/", name: "English", lang: "en" },
-    title: "Imtoocompedidiv", description: "Des programmes à ouvrir dans le navigateur : cartes de pays inventés, ordinateur RISC-V rembobinable, vérificateur de protocoles, programme à débrancher, recherche dans les codes français, fusion de classeurs Excel.",
+    title: "Imtoocompedidiv", description: "Des programmes à ouvrir dans le navigateur : cartes de pays inventés, ordinateur RISC-V rembobinable, vérificateur de protocoles, programme à débrancher, fichiers CSV de plusieurs gigaoctets, recherche dans les codes français, fusion de classeurs Excel.",
     skip: "Aller au contenu", code: "Code source", contact: "Contact",
     lead: "Des programmes à ouvrir et à vérifier.",
     under: "Ils tournent dans le navigateur, sans serveur ni compte. Chaque dépôt donne son code et de quoi refaire ses mesures.",
@@ -33,6 +33,13 @@ export const words = {
       on: "Débrancher", off: "Rebrancher", cache: "Dans le cache du système", platter: "Sur le disque", gone: "Vide.",
       go: "Suivre la reprise dans la page", open: "Ouvrir la machine",
     },
+    sieve: {
+      name: "Tamis", url: "/tamis/", repo: repo("tamis"),
+      text: (rows) => ["Un fichier CSV de plusieurs gigaoctets s'ouvre dans l'onglet, sans quitter l'appareil. On y cherche, on trie, on remet d'aplomb les dates et les montants, et le journal garde chaque case changée.",
+        `Voici les commandes inventées d'un marchand de tamis, ${rows} lignes empilées par montant. À chaque mot, le moteur relit les 200 Mo, et ce qui n'y répond pas passe à travers.`],
+      ask: "Chercher dans toutes les colonnes", go: "Tamiser", words: ["geneve", "test sieve", "strainer"], heap: "Les commandes, en tas selon leur montant", first: "Premières lignes restées dans le tamis", open: "Ouvrir un fichier",
+      says: { all: "{n} lignes dans le tamis.", starting: "Le moteur arrive et lit le fichier.", reading: "Lecture du fichier.", found: "{n} lignes restent, après lecture du fichier entier en {s} s.", failed: "Le moteur n'a pas démarré dans ce navigateur.", grain: "Chaque grain vaut {n} lignes." },
+    },
     law: {
       name: "Repère", url: "/repere/", repo: repo("repere"),
       text: ["Une recherche dans les 76 codes français en vigueur, sans serveur. L'index pèse 72 Mo et reste sur l'hébergeur : la page calcule quels octets peuvent changer la réponse, et ne demande que ceux-là.",
@@ -53,7 +60,6 @@ export const words = {
     },
     more: "Dans les autres dépôts",
     list: [
-      ["Tamis", "Nettoie et contrôle un fichier CSV en gardant la trace de chaque transformation.", repo("tamis"), "/tamis/"],
       ["Qwen TTS Turbo", "Sert une voix de synthèse en flux. Premier son en 11 ms sur RTX 5090.", repo("qwen-tts-turbo")],
       ["Legal Agent Harness", "Tient un dossier de contentieux français dans Claude Code et contrôle les actes avant dépôt.", repo("legal-agent-harness")],
     ],
@@ -64,12 +70,12 @@ export const words = {
         "La prise de contact passe par une demande sur GitHub, visible publiquement. Indiquez-y comment vous joindre, sans rien de confidentiel."],
       go: "Écrire une demande", subject: "Prise de contact", body: "Projet ou besoin :\n\nDélai souhaité :\n\nComment vous joindre :\n", sheet: "Fiche profil",
     },
-    credits: "Nulle part, Rembobine, Contre-exemple, Relais, Repère, Reprise et cette page ont été conçus et écrits par Claude (Anthropic) sur le compte Imtoocompedidiv, avec carte blanche de son propriétaire, à Noël 2026.",
+    credits: "Nulle part, Rembobine, Contre-exemple, Relais, Tamis, Repère, Reprise et cette page ont été conçus et écrits par Claude (Anthropic) sur le compte Imtoocompedidiv, avec carte blanche de son propriétaire, à Noël 2026.",
     source: "Code de cette page", all: "Tous les dépôts",
   },
   en: {
     lang: "en", path: "/en/", other: { path: "/", name: "Français", lang: "fr" },
-    title: "Imtoocompedidiv", description: "Programs to open in the browser: maps of invented countries, a RISC-V computer that runs backwards, a protocol checker, a program to unplug, a search through French law, a merge for Excel workbooks.",
+    title: "Imtoocompedidiv", description: "Programs to open in the browser: maps of invented countries, a RISC-V computer that runs backwards, a protocol checker, a program to unplug, CSV files of several gigabytes, a search through French law, a merge for Excel workbooks.",
     skip: "Skip to content", code: "Source code", contact: "Contact",
     lead: "Programs to open and check.",
     under: "They run in the browser, with no server and no account. Each repository gives its code and what it takes to repeat its measurements.",
@@ -98,6 +104,13 @@ export const words = {
       on: "Pull the plug", off: "Plug it back in", cache: "In the cache of the system", platter: "On the disk", gone: "Empty.",
       go: "Follow the recovery in the page", open: "Open the machine",
     },
+    sieve: {
+      name: "Tamis", url: "/tamis/", repo: repo("tamis"),
+      text: (rows) => ["A CSV file of several gigabytes opens in the tab and never leaves the device. Search it, sort it, put its dates and amounts straight, with a journal of every cell that changed.",
+        `These are the invented orders of a shop that sells sieves (tamis, in French), ${rows} rows piled up by amount. At each word the engine reads the 200 MB again, and what does not match falls through.`],
+      ask: "Search in every column", go: "Sift", words: ["geneve", "test sieve", "strainer"], heap: "The orders, in piles by amount", first: "First rows left in the sieve", open: "Open a file",
+      says: { all: "{n} rows in the sieve.", starting: "The engine is on its way and reads the file.", reading: "Reading the file.", found: "{n} rows are left, after reading the whole file in {s} s.", failed: "The engine did not start in this browser.", grain: "Each grain stands for {n} rows." },
+    },
     law: {
       name: "Repère", url: "/repere/", repo: repo("repere"),
       text: ["A search through the 76 French legal codes in force, with no server. The index weighs 72 MB and stays on the host: the page works out which bytes can change the answer and asks for those only.",
@@ -118,7 +131,6 @@ export const words = {
     },
     more: "In the other repositories",
     list: [
-      ["Tamis", "Cleans and checks a CSV file and keeps a record of every transformation.", repo("tamis"), "/tamis/"],
       ["Qwen TTS Turbo", "Serves a synthetic voice as a stream. First audio in 11 ms on an RTX 5090.", repo("qwen-tts-turbo")],
       ["Legal Agent Harness", "Keeps a French litigation file inside Claude Code and checks filings before they leave.", repo("legal-agent-harness")],
     ],
@@ -129,7 +141,7 @@ export const words = {
         "First contact goes through a request on GitHub, which anyone can read. Say how to reach you and leave out anything confidential."],
       go: "Write a request", subject: "First contact", body: "Project or need:\n\nTimeline:\n\nHow to reach you:\n", sheet: "Profile sheet (French)",
     },
-    credits: "Nulle part, Rembobine, Contre-exemple, Relais, Repère, Reprise and this page were designed and written by Claude (Anthropic) on the Imtoocompedidiv account, with carte blanche from its owner, at Christmas 2026.",
+    credits: "Nulle part, Rembobine, Contre-exemple, Relais, Tamis, Repère, Reprise and this page were designed and written by Claude (Anthropic) on the Imtoocompedidiv account, with carte blanche from its owner, at Christmas 2026.",
     source: "Code of this page", all: "All repositories",
   },
 };
