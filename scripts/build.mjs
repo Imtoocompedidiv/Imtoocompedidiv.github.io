@@ -1,5 +1,6 @@
 // Writes the two language versions of the page and copies what they need.
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { sheetRows } from "../src/sheet.js";
 import { words } from "../src/words.mjs";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
@@ -8,6 +9,7 @@ const paragraphs = (list) => [list].flat().map((text) => `<p>${escape(text)}</p>
 const boot = JSON.parse(read("src/boot.json"));
 const articles = JSON.parse(read("src/articles.json"));
 const cut = JSON.parse(read("src/cut.json"));
+const merge = JSON.parse(read("src/merge.json"));
 const law = JSON.parse(read("src/law.json"));
 const profile = "https://github.com/Imtoocompedidiv";
 const daily = "https://raw.githubusercontent.com/Imtoocompedidiv/Imtoocompedidiv/feuille/";
@@ -40,6 +42,10 @@ const named = law.codes.map(([title, first], i) => ({ title, first, wide: (law.c
   .map(({ title, first }) => `<span style="left:${((first / law.docs) * 100).toFixed(2)}%">${escape(title.replace(/^Code (général )?(de l'|de la |des |du |de )?/, ""))}</span>`).join("");
 const band = `<div class="names" lang="fr" aria-hidden="true">${named}</div>
 <svg viewBox="0 0 ${law.windows.length} ${TALL}" preserveAspectRatio="none" aria-hidden="true"><path class="edge" d="${edges}"/><path class="passed" d="${bars("passed")}"/><path class="read" d="${bars("read")}"/></svg>`;
+
+// The stitches of the name of Reprise: those of A lean one way, those of B the other.
+const stitched = read("src/reprise.svg").replace(/<title>.*?<\/title>\s*/, "").replace("<svg ", '<svg aria-hidden="true" ')
+  .replace('stroke="#27457f"', 'class="b"').replace('stroke="#a3243b"', 'class="a"');
 
 // The bytes of Relais, as its own page draws them.
 const bytes = (lines) => lines.map((runs) => `<div>${runs.map(({ kind, text, first, tag }) =>
@@ -146,6 +152,21 @@ ${rules}
 <figure>${band}<figcaption class="wide">${escape(t.law.band(facts))}</figcaption></figure>
 </section>
 
+<section class="merge" aria-labelledby="merge">
+<div class="cloth"><h2 id="merge" class="wide"><span class="hidden">${t.merge.name}</span><span class="name">${stitched}</span></h2></div>
+<div class="wide">
+<div class="text">${paragraphs(t.merge.text)}
+<fieldset class="sides"><legend>${escape(t.merge.ask)}</legend>
+${["a", "b"].map((side) => `<label class="${side}"><input type="checkbox" name="${side}" checked><span><b>${escape(t.merge.sides[side][0])}</b> ${escape(t.merge.sides[side][1])}</span></label>`).join("\n")}
+</fieldset></div>
+<div class="sheet"><table aria-label="${escape(t.merge.caption)}"><tbody lang="${t.lang}">${sheetRows(merge[t.lang], "ab--")}</tbody></table></div>
+<div class="asks"><p id="left" aria-live="polite" data-says="${escape(JSON.stringify(t.merge.left))}">${escape(t.merge.left.two)}</p>
+<div id="questions">${t.merge.questions.map(({ about, a, b }, i) => `<div role="group" aria-label="${escape(about)}" data-question="${i}"><span>${escape(about)}</span><button type="button" value="a" aria-pressed="false">${escape(a)}</button><button type="button" value="b" aria-pressed="false">${escape(b)}</button></div>`).join("\n")}</div>
+<p class="links"><a class="main" href="${t.merge.url}">${escape(t.merge.go)}</a> <a href="${t.merge.repo}">${escape(t.code)}</a></p></div>
+</div>
+<script type="application/json" id="states">${JSON.stringify(merge[t.lang]).replace(/</g, "\\u003c")}</script>
+</section>
+
 <section class="more wide" aria-labelledby="more">
 <h2 id="more">${escape(t.more)}</h2>
 <ul>
@@ -173,6 +194,6 @@ const out = new URL("../dist/", import.meta.url);
 rmSync(out, { recursive: true, force: true });
 mkdirSync(new URL("en/", out), { recursive: true });
 cpSync(new URL("../public/", import.meta.url), out, { recursive: true });
-for (const file of ["style.css", "app.js", "boot.json"]) cpSync(new URL(`../src/${file}`, import.meta.url), new URL(file, out));
+for (const file of ["style.css", "app.js", "sheet.js", "boot.json"]) cpSync(new URL(`../src/${file}`, import.meta.url), new URL(file, out));
 writeFileSync(new URL("index.html", out), page(words.fr));
 writeFileSync(new URL("en/index.html", out), page(words.en));

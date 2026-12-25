@@ -1,3 +1,5 @@
+import { sheetRows } from "/sheet.js";
+
 // A word leads to its country.
 const form = document.querySelector(".map form");
 form.addEventListener("submit", (event) => {
@@ -12,6 +14,43 @@ plug.addEventListener("click", () => {
   plug.textContent = off ? plug.dataset.off : plug.dataset.on;
   for (const part of document.querySelectorAll(".cut [data-when]")) part.hidden = (part.dataset.when === "after") !== off;
 });
+
+// The two copies of the workbook, taken up or left out. Every state comes from
+// the engine of Reprise; the rows slide to where it put them.
+const sheet = document.querySelector(".merge tbody");
+const left = document.querySelector("#left");
+const says = JSON.parse(left.dataset.says);
+const recorded = JSON.parse(document.querySelector("#states").textContent);
+const sides = [...document.querySelectorAll(".sides input")];
+const questions = [...document.querySelectorAll("[data-question]")];
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+const answers = ["-", "-"];
+function drawSheet() {
+  const taken = sides.filter((side) => side.checked).map((side) => side.name).join("");
+  const both = taken === "ab";
+  const places = new Map([...sheet.rows].map((row) => [row.dataset.key, row.offsetTop]));
+  sheet.innerHTML = sheetRows(recorded, both ? taken + answers.join("") : taken);
+  document.querySelector(".merge").dataset.taken = taken;
+  document.querySelector("#questions").hidden = !both;
+  for (const [i, question] of questions.entries()) for (const button of question.querySelectorAll("button")) button.setAttribute("aria-pressed", button.value === answers[i]);
+  const open = answers.filter((answer) => answer === "-").length;
+  left.textContent = both ? says[["none", "one", "two"][open]] : taken ? says.alone : says.base;
+  if (still.matches) return;
+  for (const row of sheet.rows) {
+    const from = places.get(row.dataset.key);
+    const shift = from - row.offsetTop;
+    if (from === undefined) row.animate([{ opacity: 0 }, { opacity: 1 }], 500);
+    else if (shift) row.animate([{ transform: `translateY(${shift}px)` }, { transform: "none" }], { duration: 500, easing: "cubic-bezier(0.3, 0.9, 0.3, 1)" });
+  }
+}
+for (const side of sides) side.addEventListener("change", drawSheet);
+for (const [i, question] of questions.entries()) question.addEventListener("click", ({ target }) => {
+  if (!target.value) return;
+  // The same answer twice takes it back.
+  answers[i] = answers[i] === target.value ? "-" : target.value;
+  drawSheet();
+});
+if (sides.some((side) => !side.checked)) drawSheet();
 
 // A question goes on in the codes.
 const law = document.querySelector(".law form");

@@ -1,8 +1,11 @@
 // Takes from the projects' own pages what the home page shows of them: the
 // recording of a start-up of Rembobine, the articles and one diagram of
-// Contre-exemple, one answer of Repère, one power cut of Relais. Run it again
-// when one of them changes, with their names to take only those.
-import { writeFileSync } from "node:fs";
+// Contre-exemple, one answer of Repère, one power cut of Relais, one merge of
+// Reprise. Run it again when one of them changes, with their names to take only
+// those. The merge is made by the engine of a checkout of Reprise, beside this
+// one or at REPRISE.
+import { readFileSync, writeFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
 import { openBrowser } from "./browser.mjs";
 
 const site = process.env.SITE ?? "https://imtoocompedidiv.github.io";
@@ -117,5 +120,60 @@ if (wanted("relais")) {
   }
   writeFileSync("src/cut.json", JSON.stringify(cut));
   console.log("cut:", cut.fr.after.story.join(" "));
+}
+
+if (wanted("reprise")) {
+  const home = process.env.REPRISE ? pathToFileURL(`${process.env.REPRISE}/`) : new URL("../../reprise/", import.meta.url);
+  const { View } = await import(new URL("src/page/view.ts", home).href);
+  const { ADDED_A, ADDED_B, CONTESTED, MOVED_A, MOVED_B, REMOVED_A, REMOVED_B } = await import(new URL("src/page/protocol.ts", home).href);
+  const COLUMNS = [0, 2, 3, 4];
+  const merges = {};
+  for (const [lang, names] of [["fr", ["budget-fete", "budget-fete-lise", "budget-fete-omar"]], ["en", ["fair-budget", "fair-budget-lise", "fair-budget-omar"]]]) {
+    const [base, a, b] = names.map((name) => ({ name: `${name}.xlsx`, bytes: new Uint8Array(readFileSync(new URL(`public/examples/${name}.xlsx`, home))) }));
+    const known = new Map();
+    const states = {};
+    // The rows of the sheet as the grid of Reprise shows them, down to the end
+    // of the third block, then the total.
+    const take = (view) => {
+      const { rows } = view.sheet(0);
+      const cells = view.cells(0, [0, rows.item.length], [0, 5], lang, false);
+      const all = [...rows.item.keys()].filter((line) => rows.item[line]).map((line) => {
+        const [o, inA, inB] = view.inspect(0, line, 0, lang).row.places;
+        const state = rows.state[line];
+        const at = (column) => cells.find((cell) => cell.line === line && cell.column === column);
+        const look = at(0)?.look ?? "";
+        const kind = !rows.place[line] ? "gone" : look.includes("large") ? "title" : look.includes("italic") ? "subtotal" : look.includes("filled") ? (at(2)?.text ? "heads" : "block") : look.includes("bold") ? "total" : "";
+        return {
+          key: o ? `${o}` : inA ? `a${inA}` : `b${inB}`,
+          place: rows.place[line],
+          kind,
+          by: (state & (ADDED_A | MOVED_A | REMOVED_A) ? 1 : 0) | (state & (ADDED_B | MOVED_B | REMOVED_B) ? 2 : 0),
+          ...(state & CONTESTED && { asked: true }),
+          cells: COLUMNS.map(at).map((cell) => (cell?.rivals ? { rivals: cell.rivals } : { text: cell?.text ?? "", ...(cell?.choice ? { by: cell.choice === "a" ? 1 : 2 } : cell?.who && cell.who < 4 && { by: cell.who }) })),
+        };
+      });
+      const third = all.flatMap((row, i) => (row.kind === "subtotal" ? [i] : []))[2];
+      return [...all.slice(0, third + 1).filter((row) => row.kind || row.cells[0].text), all.find((row) => row.kind === "total")].map((row) => {
+        const text = JSON.stringify(row);
+        if (!known.has(text)) known.set(text, known.size);
+        return known.get(text);
+      });
+    };
+    const view = new View();
+    for (const [name, trio] of [["", [base, base, base]], ["a", [base, a, base]], ["b", [base, base, b]]]) {
+      await view.open(trio);
+      states[name] = take(view);
+    }
+    const { conflicts } = await view.open([base, a, b]);
+    if (conflicts.map((c) => c.kind).join() !== "cell,rows") throw new Error("the example of Reprise has changed");
+    // Every way to settle its two questions: "-" while nobody has chosen.
+    for (const price of ["-", "a", "b"]) for (const row of ["-", "a", "b"]) {
+      for (const [i, side] of [price, row].entries()) view.choose(conflicts[i].id, side === "-" ? undefined : side);
+      states[`ab${price}${row}`] = take(view);
+    }
+    merges[lang] = { rows: [...known.keys()].map((text) => JSON.parse(text)), states };
+  }
+  writeFileSync("src/merge.json", JSON.stringify(merges));
+  console.log(`merge: ${merges.fr.rows.length} rows for ${Object.keys(merges.fr.states).length} states`);
 }
 await browser.close();

@@ -43,6 +43,16 @@ for (const path of ["/", "/en/"]) for (const width of [360, 820, 1440]) {
   if (!(await page.isVisible('.cut a[href*="#life="]')) || (await page.isVisible(".cache .bytes"))) say("the machine is still on");
   await page.click("#plug");
   if (!(await page.isVisible(".cache .bytes"))) say("the machine is still off");
+  const total = () => page.locator(".sheet .total td").last().innerText().then((text) => text.replace(/\D/g, ""));
+  if ((await total()) !== "479300") say("the merge does not start with both sides");
+  await page.click('.sides [name="b"]');
+  if ((await total()) !== "436400" || (await page.isVisible("#questions"))) say("one side alone leaves nothing to settle");
+  await page.click('.sides [name="b"]');
+  await page.click('[data-question="0"] [value="b"]');
+  await page.click('[data-question="1"] [value="b"]');
+  if ((await total()) !== "417300" || (await page.locator(".torn, .asked").count())) say("the answers do not settle the merge");
+  const cropped = await page.evaluate(() => [...document.querySelectorAll(".sheet td, .torn span")].filter((cell) => cell.scrollWidth > cell.clientWidth + 1).map((cell) => cell.textContent));
+  if (cropped.length) say(`cropped cells: ${cropped}`);
   await page.fill("#query", "bail d'habitation & congé");
   await page.route("**/repere/**", (route) => route.fulfill({ body: "ok" }));
   await Promise.all([page.waitForURL(/repere\/#q=bail%20d'habitation%20%26%20cong%C3%A9$/), page.click(".law button")]);
